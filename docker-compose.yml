@@ -1,0 +1,41 @@
+# ============ TP全屋家居网站 Docker Compose（实施方案 §9） ============
+# 单容器 web（前端 + API）+ PostgreSQL 16
+# 使用：docker compose up -d --build，访问 http://localhost:8000
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tp
+      POSTGRES_PASSWORD: tp_password
+      POSTGRES_DB: tphome
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # 切换 Postgres（决策 D3：SQLite 开发 / Postgres 生产）
+      DB_DRIVER: postgres
+      DATABASE_URL: postgresql+psycopg://tp:tp_password@db:5432/tphome
+      JWT_SECRET: change-me-in-production
+      UPLOAD_DIR: /app/app/uploads
+      CORS_ORIGINS: ""
+      # 上线务必开启注册限频（决策 D2）
+      REGISTER_RATE_LIMIT_ENABLED: "false"
+    volumes:
+      - uploads:/app/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  uploads:

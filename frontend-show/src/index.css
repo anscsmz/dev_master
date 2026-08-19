@@ -1,0 +1,26 @@
+/* 引入 Tailwind 三段式指令（基础/组件/工具类） */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 基础排版（@layer base 内的样式可被工具类覆盖） ===== */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* 默认：米色背景 + 石灰正文 + 无衬线字体 */
+  body {
+    @apply bg-ivory text-stone font-sans antialiased;
+  }
+
+  /* 标题统一使用衬线字体 + 墨色 */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-ink;
+  }
+}

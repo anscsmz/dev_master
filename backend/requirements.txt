@@ -1,0 +1,15 @@
+# TP全屋家居网站 后端依赖（Python 3.13）
+# 版本说明：bcrypt 锁定 4.0.1（passlib 1.7.4 与 bcrypt 5.x 不兼容）
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+python-multipart
+# 生产 PostgreSQL 驱动（sqlite 开发不需要）
+psycopg[binary]
+# 测试/冒烟（TestClient）
+httpx
